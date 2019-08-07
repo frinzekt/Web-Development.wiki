@@ -91,23 +91,21 @@ Example of HandleSubmit Event
   };`
 
 Extension:
-`const formValid = ({ formErrors, ...rest }) => {
-  let valid = true;
+`const formValid = ({ formErrors, ...rest }) => {`
+  `let valid = true;`
 
-  // validate form errors being empty
-  // if val.length > 0 THEN EXECUTE valid=false
-  //THIS PART COULD BE IMPLEMENTED IN THE PHASE OF THE HANDLECHANGE BY USING MULTIPLE LOGICAL STATEMENTS
-  Object.values(formErrors).forEach(val => {
-    val.length > 0 && (valid = false);
-  });
+  `// validate form errors being empty`
+  `// if val.length > 0 THEN EXECUTE valid=false`
+  `//THIS PART COULD BE IMPLEMENTED IN THE PHASE OF THE HANDLECHANGE BY USING MULTIPLE LOGICAL STATEMENTS`
+  `Object.values(formErrors).forEach(val => {`
+    `val.length > 0 && (valid = false);`
+  `});`
 
-  // validate the form was filled out
-  //THIS IS NOT ALWAYS NEEDED
-  Object.values(rest).forEach(val => {
-    val === null && (valid = false);
-  });
+  `// validate the form was filled out`
+  `//THIS IS NOT ALWAYS NEEDED`
+  `Object.values(rest).forEach(val => {`
+    `val === null && (valid = false);`
+  `});`
 
-  return valid;
-};`
-
-
+  `return valid;`
+`};`
