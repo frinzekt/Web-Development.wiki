@@ -1,6 +1,6 @@
-#React
+# React
 
-##Tips and Tricks:
+## Tips and Tricks:
 1. For **Footer** and **Header** + **Head**(Meta/CDN imports) Import
 * Include both components into fragment component called **Layout**
 eg.
