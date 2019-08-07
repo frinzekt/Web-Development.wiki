@@ -4,12 +4,14 @@
 1. For **Footer** and **Header** + **Head**(Meta/CDN imports) Import
 * Include both components into fragment component called **Layout**
 eg.
-`<Fragment>
+```javascript
+<Fragment>
         <Head />
           <Header />
           <div>{this.props.children}</div>
           <Footer />
-      </Fragment>`
+      </Fragment>
+```
 
 Where `this.props.children` is the middle/elements between `<Layout>` and `</Layout>` when using as component
 
@@ -26,7 +28,8 @@ Learn to differentiate pages and components. This will help creating path router
 This function should be passed to every input element using onChange event or other such as onBlur. Handlechange will change the state and also apply data validation (display error when possible)
 
 Example of Input
-`/* THE CLASSNAME IS MODIFIED AS ERRORR TO APPLY STYLES OF ERROR */
+```javascript
+/* THE CLASSNAME IS MODIFIED AS ERRORR TO APPLY STYLES OF ERROR */
 <input
                 className={formErrors.firstName.length > 0 ? "error" : null} 
                 placeholder="First Name"
@@ -34,7 +37,7 @@ Example of Input
                 name="firstName"
                 noValidate
                 onChange={this.handleChange}
-              />`
+              />```
 
 Example of Error Presentation
 `{formErrors.firstName.length > 0 && (
