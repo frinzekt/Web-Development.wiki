@@ -21,9 +21,7 @@ Used for computer-animated 3D graphics using WebGL
 Used for layout and designs
 
     * MDBootstrap
-
-Bootstrap with more design Features
+- Bootstrap with more design Features
 
     * ReactStrap
-
-bootstrap configured specifically for React
+- bootstrap configured specifically for React
