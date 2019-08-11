@@ -121,3 +121,5 @@ const formValid = ({ formErrors, ...rest }) => {
   return valid;
 };
 ```
+
+5. The top-level element / parent element in a component should have the same `className` as the component in order to have a convention of styles when necessary
