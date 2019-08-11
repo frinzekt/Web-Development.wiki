@@ -24,7 +24,7 @@ Learn to differentiate pages and components. This will help creating path router
 4. For Form Validation
 * Store all inputs into the state and also errors
 * When using multiple forms, initialize the default value of input as the corresponding value in the state
-* HandleChange = e =>{} (Use for All form verification) or handleChange = input => e => {} (Some verification)
+* `HandleChange = e =>{...}` (Use for All form verification) or handleChange = input => e => {} (Some verification)
 This function should be passed to every input element using onChange event or other such as onBlur. Handlechange will change the state and also apply data validation (display error when possible)
 
 Example of Input
@@ -47,7 +47,18 @@ Example of Error Presentation
               )}
 ```
 
-Example of handleChange Function
+Example of handleChange Function (input => e)
+```javascript
+handleChange = input => e => {
+		//input refers to the type of element
+		//What this does is setState of the setstate with the same name as the input with the target value
+		this.setState({ [input]: e.target.value });
+	};
+```
+
+_When using this, the first parameter `input` has to be entered as a parameter in the `onChange` event. The `e` or `event` is auto-parameter that will take the state of the current object._
+
+Example of handleChange Function (e)
 ```javascript
 handleChange = e => {
     e.preventDefault();
@@ -82,7 +93,7 @@ handleChange = e => {
 ```
 
 Example of HandleSubmit Event
-```
+```javascript
   handleSubmit = e => {
     e.preventDefault();
 
