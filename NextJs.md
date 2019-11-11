@@ -17,8 +17,8 @@ Is a lightweight framework (platform/boilerplate) that is mixed of a frontend an
 10. Full Stack
 
 ### Disadvantages of NextJS
-1. Abstraction (a lot of it)
-2. No point of using NextJS if everything is needed to be configured
+1. Abstraction (a lot of it) - this is both good (easier to use) and bad (harder to understand what happens and when to use sometimes)
+2. No point of using NextJS if everything is needed to be configured to a great customization in both frontend and backend. Otherwise, great tool
 3. Requires a server to run
 
 
