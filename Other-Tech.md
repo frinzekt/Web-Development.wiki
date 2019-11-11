@@ -26,8 +26,8 @@
     * ReactStrap
         - bootstrap configured specifically for React
 * Webflow
- - WYSIWIG front-end editor 
- - can be used to integrate with React
- - Read: [Appfairy - Webflow Components Converter](https://medium.com/the-guild/how-to-create-a-react-app-out-of-a-webflow-project-309b696a0533)
- - [Examples for React](https://webflow.com/SidneyOttelohe)
- - [Useful Converter](https://magic.reactjs.net/htmltojsx.htm)
+   - WYSIWIG front-end editor 
+   - can be used to integrate with React
+   - Read: [Appfairy - Webflow Components Converter](https://medium.com/the-guild/how-to-create-a-react-app-out-of-a-webflow-project-309b696a0533)
+   - [Examples for React](https://webflow.com/SidneyOttelohe)
+   - [Useful Converter](https://magic.reactjs.net/htmltojsx.htm)
