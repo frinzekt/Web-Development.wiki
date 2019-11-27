@@ -1,4 +1,4 @@
-#Other Tech
+# Other Tech
 
 * Chartjs
     -used to create charts
@@ -12,19 +12,30 @@
 * Animejs
     -used for animation
 
-* 3d.js
+* Pixi.js
+    - Used for 2D Web-GL rendering by making 2D images seem 3D
+    - see https://www.youtube.com/watch?v=FgN2EENWPFc
 
 * Three.js
-    -Used for computer-animated 3D graphics using WebGL
+    - Used for computer-animated 3D graphics using WebGL
 
 * Bootstrap
     - Used for layout and designs
+    - technology using class-based designs
 
     * MDBootstrap
         - Bootstrap with more design Features
 
     * ReactStrap
         - bootstrap configured specifically for React
+
+* Material UI
+    - Used for layout and design by using existing/built components
+
+* Syncfusion
+    - like material-ui, uses for layout and design. This tool is free to use for personal and community use. (non-enterprise use)
+
+
 * Webflow
    - WYSIWIG front-end editor 
    - can be used to integrate with React
