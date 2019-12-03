@@ -249,3 +249,120 @@ ReactDOM.render(
   document.getElementById("app")
 );
 ```
+
+# React Hooks
+
+## Why?
+> From: [Why React Hooks?](https://www.youtube.com/watch?v=eX_L39UvZes)
+* Lifecycles
+Originally, most of the time the lifecycles have related/duplicated logic of use
+* Sharing Non-visual Logic
+Most of the time, development of app does not only reuse visual logic, but also non-visual logic. This is particularly difficult when two components reuse the same process.
+
+Eg. (can't think of an example right now)
+
+**Some History:**
+Feb. 11, 2015: "What if we had a function that takes component as argument and returns another class component (originally passed in) that contains all the logic that we want to share
+
+Approach would be to create a Higher-Order Component that encapsulated all of the shared logic and passed loading and repos as props to whatever component needed it. (First problem)
+
+```js
+function withRepos (Component) {
+  return class WithRepos extends React.Component {
+    state = {
+      repos: [],
+      loading: true
+    }
+    componentDidMount () {
+      this.updateRepos(this.props.id)
+    }
+    componentDidUpdate (prevProps) {
+      if (prevProps.id !== this.props.id) {
+        this.updateRepos(this.props.id)
+      }
+    }
+    updateRepos = (id) => {
+      this.setState({ loading: true })
+
+      fetchRepos(id)
+        .then((repos) => this.setState({
+          repos,
+          loading: false
+        }))
+    }
+    render () {
+      return (
+        <Component
+          {...this.props}
+          {...this.state}
+        />
+      )
+    }
+  }
+}
+```
+
+Now whenever we needd this shared logic we do this...
+
+```js
+// ReposGrid.js
+function ReposGrid ({ loading, repos }) {
+  ...
+}
+
+export default withRepos(ReposGrid)
+```
+```js
+// Profile.js
+function Profile ({ loading, repos }) {
+  ...
+}
+
+export default withRepos(Profile)
+```
+But problems does not stop there... With more HOC (higher-order-component) it could lead to this (2nd Problem)
+```js
+export default withHover(
+  withTheme(
+    withAuth(
+      withRepos(Profile)
+    )
+  )
+)
+```
+It gets worse when you need to render it. (3rd Problem)
+```js
+<WithHover>
+  <WithTheme hovering={false}>
+    <WithAuth hovering={false} theme='dark'>
+      <WithRepos hovering={false} theme='dark' authed={true}>
+        <Profile 
+          id='JavaScript'
+          loading={true} 
+          repos={[]}
+          authed={true}
+          theme='dark'
+          hovering={false}
+        />
+      </WithRepos>
+    </WithAuth>
+  <WithTheme>
+</WithHover>
+```
+### Summary of Problems
+> * React is hella popular.
+> * We use Classes for React components cause that’s what made the most sense at the time.
+> * Calling super(props) is annoying.
+> * No one knows how “this” works.
+> * OK, calm down. I know YOU know how “this” works, but it’s an unnecessary hurdle for some.
+> * Organizing our components by lifecycle methods forces us to sprinkle related logic throughout our components.
+> * React has no good primitive for sharing non-visual logic.
+> Now we need a new component API that solves all of those problems while remaining **simple, composable, flexible, and extendable**. Quite the task, but somehow the React team pulled it off.
+
+> Sometimes, the elegant implementation is just a function. Not a method. Not a class. Not a framework. Just a function.
+>
+> - John Carmack. Oculus VR CTO.
+
+### Solution
+- Functional Components
+- `useState()`
