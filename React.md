@@ -134,3 +134,118 @@ const formValid = ({ formErrors, ...rest }) => {
 ```
 
 5. The top-level element / parent element in a component should have the same `className` as the component in order to have a convention of styles when necessary
+
+# Why Do We Have To Bind Functions in Class Component or use Arrow Function For Auto-Bind?
+> Summarizing from: [freecodecamp.org](https://www.freecodecamp.org/news/this-is-why-we-need-to-bind-event-handlers-in-class-components-in-react-f7ea1a6f93eb/#:~:targetText=When%20we%20bind%20the%20this,scope%20they%20are%20defined%20in.)
+
+## How ‘this’ binding works in JavaScript
+`this` binding works by binding to the default object encapsulated. For example
+
+```js
+var obj = {
+ name: 'Saurabh',
+ display: function(){
+   console.log(this.name); // 'this' points to obj
+  }
+};
+
+obj.display(); // Saurabh 
+```
+This works as intended, but when you do the following code. The `this` loses its context when its function is assigned to another variable
+```js
+var outerDisplay = obj.display;
+outerDisplay(); // uh oh! global
+```
+
+## Solution
+This could be solved using two main ways: (hard) bind the method/functions to the object or use an arrow function.
+
+###  Hard Binding
+By doing a hard bind, the `this` does not lose its context, but will always refer to where it was originally from. 
+
+You could bind this in two ways: (See below)
+```js
+class Foo {
+  constructor(name){
+    this.name = name;
+  }
+  display(){
+    console.log(this.name);
+  }
+}
+
+var foo = new Foo('Saurabh');
+foo.display = foo.display.bind(foo);
+foo.display(); // Saurabh
+
+var display = foo.display;
+display(); // Saurabh
+```
+
+```js
+class Foo {
+  constructor(name){
+    this.name = name
+    this.display = this.display.bind(this);
+  }
+  
+  display(){
+    console.log(this.name);
+  }
+}
+
+var foo = new Foo('Saurabh');
+foo.display(); // Saurabh
+
+var display = foo.display;
+display(); // Saurabh
+```
+
+### Arrow Functions
+Recall that arrow functions makes `this` lexically bounded which means that it will always refer to the global scope as the `this` value. For example, when used in a class `this` will always refer to the browser or window as if it is being entered into the console.
+
+Two Ways:
+
+**Without Event**
+```js
+class Foo extends React.Component{
+  handleClick = () => {
+    console.log(this); 
+  }
+ 
+  render(){
+    return (
+      <button type="button" onClick={this.handleClick}>
+        Click Me
+      </button>
+    );
+  }
+} 
+
+ReactDOM.render(
+  <Foo />,
+  document.getElementById("app")
+);
+```
+
+**Without Event**
+```js
+class Foo extends React.Component{
+ handleClick(event){
+    console.log(this);
+  }
+ 
+  render(){
+    return (
+      <button type="button" onClick={(e) => this.handleClick(e)}>
+        Click Me
+      </button>
+    );
+  }
+}
+
+ReactDOM.render(
+  <Foo />,
+  document.getElementById("app")
+);
+```
